@@ -1,0 +1,55 @@
+2025-12-31 10:24:05 | INFO    | root | ✅ Logging initialized (Gradio/FastAPI-safe)
+2025-12-31 10:24:05 | INFO    | saree_vton.app | 🚀 Loading Saree VTON Engine
+2025-12-31 10:24:14 | INFO    | saree_vton.pose.extractor | ✅ MediaPipe Pose initialized (saree-safe v2)
+2025-12-31 10:24:22 | INFO    | saree_vton.segmentation.sam2 | ✅ SAM2 Garment Segmenter initialized (V2, refined)
+2025-12-31 10:24:22 | INFO    | saree_vton.diffusion.controlnet | 🔗 Loading SDXL ControlNet [openpose]
+2025-12-31 10:24:22 | INFO    | saree_vton.diffusion.controlnet |    ├─ path: ./models/diffusion/controlnet/openpose
+2025-12-31 10:24:22 | INFO    | saree_vton.diffusion.controlnet |    ├─ dtype: torch.float16
+2025-12-31 10:24:22 | INFO    | saree_vton.diffusion.controlnet |    └─ conditioning_scale: 0.4
+2025-12-31 10:24:23 | INFO    | saree_vton.diffusion.controlnet | ✅ Loaded 1 SDXL ControlNet(s) on cuda
+2025-12-31 10:24:23 | INFO    | saree_vton.diffusion.pipeline | Loading SDXL VAE (FP32 forced)
+2025-12-31 10:24:23 | INFO    | saree_vton.diffusion.pipeline | Loading SDXL ControlNet IMG2IMG pipeline
+2025-12-31 10:30:06 | INFO    | root | ✅ Logging initialized (Gradio/FastAPI-safe)
+2025-12-31 10:30:06 | INFO    | saree_vton.app | 🚀 Loading Saree VTON Engine
+2025-12-31 10:30:15 | INFO    | saree_vton.pose.extractor | ✅ MediaPipe Pose initialized (saree-safe v2)
+2025-12-31 10:30:22 | INFO    | saree_vton.segmentation.sam2 | ✅ SAM2 Garment Segmenter initialized (V2, refined)
+2025-12-31 10:30:22 | INFO    | saree_vton.diffusion.controlnet | 🔗 Loading SDXL ControlNet [openpose]
+2025-12-31 10:30:22 | INFO    | saree_vton.diffusion.controlnet |    ├─ path: ./models/diffusion/controlnet/openpose
+2025-12-31 10:30:22 | INFO    | saree_vton.diffusion.controlnet |    ├─ dtype: torch.float16
+2025-12-31 10:30:22 | INFO    | saree_vton.diffusion.controlnet |    └─ conditioning_scale: 0.4
+2025-12-31 10:30:22 | INFO    | saree_vton.diffusion.controlnet | ✅ Loaded 1 SDXL ControlNet(s) on cuda
+2025-12-31 10:30:22 | INFO    | saree_vton.diffusion.pipeline | Loading SDXL VAE (FP32 forced)
+2025-12-31 10:30:23 | INFO    | saree_vton.diffusion.pipeline | Loading SDXL ControlNet IMG2IMG pipeline
+2025-12-31 10:30:25 | INFO    | saree_vton.diffusion.pipeline | ✅ SDXL Diffusion pipeline ready (fully hardened)
+2026-01-02 04:46:19 | INFO    | root | ✅ Logging initialized (Gradio/FastAPI-safe)
+2026-01-02 04:46:19 | INFO    | saree_vton.app | 🚀 Loading Saree VTON Engine
+2026-01-02 04:46:24 | INFO    | saree_vton.pose.extractor | ✅ MediaPipe Pose initialized (saree-safe v2)
+2026-01-02 04:46:29 | INFO    | saree_vton.segmentation.sam2 | ✅ SAM2 Garment Segmenter initialized (V2, refined)
+2026-01-02 04:46:29 | INFO    | saree_vton.diffusion.controlnet | 🔗 Loading SDXL ControlNet [openpose]
+2026-01-02 04:46:29 | INFO    | saree_vton.diffusion.controlnet |    ├─ path: ./models/diffusion/controlnet/openpose
+2026-01-02 04:46:29 | INFO    | saree_vton.diffusion.controlnet |    ├─ dtype: torch.float16
+2026-01-02 04:46:29 | INFO    | saree_vton.diffusion.controlnet |    └─ conditioning_scale: 0.4
+2026-01-02 04:46:29 | INFO    | saree_vton.diffusion.controlnet | ✅ Loaded 1 SDXL ControlNet(s) on cuda
+2026-01-02 04:46:29 | INFO    | saree_vton.diffusion.pipeline | Loading SDXL VAE (FP32 forced)
+2026-01-02 04:46:30 | INFO    | saree_vton.diffusion.pipeline | Loading SDXL ControlNet IMG2IMG pipeline
+2026-01-02 04:46:32 | INFO    | saree_vton.diffusion.pipeline | ✅ SDXL Diffusion pipeline ready (fully hardened)
+2026-01-02 04:47:29 | INFO    | saree_vton.app | 🎯 Inference seed: 42
+2026-01-02 04:47:29 | INFO    | saree_vton.orchestrator | 🎬 Saree VTON started
+2026-01-02 04:47:29 | INFO    | root | For numpy array image, we assume (HxWxC) format
+2026-01-02 04:47:29 | INFO    | root | Computing image embeddings for the provided image...
+2026-01-02 04:47:31 | INFO    | root | Image embeddings computed.
+2026-01-02 04:47:33 | INFO    | saree_vton.segmentation.sam2 | ✅ Garment mask refined (VTON-safe)
+2026-01-02 04:47:33 | INFO    | saree_vton.utils.agnostic | ✅ Geometry-preserving agnostic image ready (v2)
+2026-01-02 04:47:33 | INFO    | saree_vton.physics.canonicalizer | Saree canonicalized | body=(613, 1024, 3), pallu=(411, 1024, 3)
+2026-01-02 04:47:33 | INFO    | saree_vton.physics.pleats | ✅ Pleat generation applied safely (v2)
+2026-01-02 04:47:33 | INFO    | saree_vton.physics.pallu | ✅ Pallu draping applied safely
+2026-01-02 04:47:33 | ERROR   | saree_vton.app | ❌ Pipeline failure
+Traceback (most recent call last):
+  File "/workspace_local/stable-vton-diffusion/app.py", line 109, in run_tryon
+    output = REGISTRY.orchestrator.run(
+  File "/workspace_local/stable-vton-diffusion/orchestrator.py", line 140, in run
+    composed = self.depth.compose(
+  File "/workspace_local/stable-vton-diffusion/src/physics/depth_order.py", line 70, in compose
+    block_mask = cv2.bitwise_or(block_mask, arm_mask)
+cv2.error: OpenCV(4.12.0) /io/opencv/modules/core/src/arithm.cpp:212: error: (-209:Sizes of input arguments do not match) The operation is neither 'array op array' (where arrays have the same size and type), nor 'array op scalar', nor 'scalar op array' in function 'binary_op'
+

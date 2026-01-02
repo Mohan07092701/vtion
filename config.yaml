@@ -1,0 +1,136 @@
+################################################################################
+# Saree VTON – Physics + Diffusion (Option C)
+# FINAL PRODUCTION CONFIG (CODE-ALIGNED)
+################################################################################
+
+metadata:
+  project: "saree-vton-diffusion"
+  version: "1.2.1-production"
+  owner: "AI Vision Team"
+  description: >
+    Physics-guided full-body saree draping using deterministic geometry
+    followed by SDXL + ControlNet refinement.
+    Diffusion is used ONLY for texture realism, never geometry.
+
+# ------------------------------------------------------------------------------
+# Runtime / Device
+# ------------------------------------------------------------------------------
+runtime:
+  device: "cuda"
+  mixed_precision: true
+  enable_xformers: true
+  seed: 42
+
+# ------------------------------------------------------------------------------
+# Image settings (used by resize_and_pad)
+# ------------------------------------------------------------------------------
+image:
+  height: 1024
+  width: 1024
+  padding_color: [128, 128, 128]
+
+# ------------------------------------------------------------------------------
+# Pose extraction (MediaPipe)
+# ------------------------------------------------------------------------------
+pose:
+  backend: "mediapipe"
+  model_complexity: 2
+  min_detection_confidence: 0.5
+  min_tracking_confidence: 0.5
+  static_image_mode: true
+  visibility_threshold: 0.35
+
+# ------------------------------------------------------------------------------
+# Segmentation (SAM2 – FULL BODY)
+# ------------------------------------------------------------------------------
+segmentation:
+  model: "sam2"
+  sam2:
+    config_path: "./models/sam2/sam2_hiera_l.yaml"
+    checkpoint_path: "./models/sam2/sam2_hiera_large.pt"
+    device: "cuda"
+
+# ------------------------------------------------------------------------------
+# Physics (ONLY WHAT IS ACTUALLY USED)
+# ------------------------------------------------------------------------------
+physics:
+
+  pleats:
+    amplitude_ratio: 0.06
+    frequency: 7.0
+    waist_smooth_ratio: 0.15
+
+  pallu:
+    width_ratio: 0.35
+    gravity_bias: 1.15
+
+# ------------------------------------------------------------------------------
+# Conditioning maps
+# ------------------------------------------------------------------------------
+conditioning:
+  pose_radius: 12
+
+# ------------------------------------------------------------------------------
+# Diffusion (SDXL + ControlNet – REFINE ONLY)
+# ------------------------------------------------------------------------------
+diffusion:
+
+  base_model_path: "./models/diffusion/sdxl"
+  vae_path: "./models/diffusion/sdxl/vae"
+
+  controlnet_order:
+    - openpose
+
+  controlnets:
+    openpose:
+      path: "./models/diffusion/controlnet/openpose"
+      conditioning_scale: 0.40
+
+  inference:
+    steps: 30
+    guidance_scale: 7.5
+    strength: 0.30   # 🔒 MATCHES CODE CLAMP
+
+# ------------------------------------------------------------------------------
+# Prompts (Texture realism ONLY)
+# ------------------------------------------------------------------------------
+prompts:
+
+  positive: >
+    traditional saree drape,
+    full body view,
+    floor length saree,
+    realistic fabric folds,
+    silk texture,
+    high quality material,
+    soft cinematic lighting,
+    photorealistic,
+    sharp focus
+
+  negative: >
+    jeans, denim, trousers, pants,
+    leggings, western clothes,
+    split legs,
+    floating fabric,
+    broken fabric continuity,
+    cartoon, illustration, 3d render,
+    bad anatomy, extra limbs,
+    gray image, black image,
+    low contrast, oversharpened
+
+# ------------------------------------------------------------------------------
+# Paths
+# ------------------------------------------------------------------------------
+paths:
+  models: "./models"
+  outputs:
+    results: "./outputs/results"
+    debug: "./outputs/debug"
+  auto_create: true
+
+# ------------------------------------------------------------------------------
+# Logging
+# ------------------------------------------------------------------------------
+logging:
+  level: "INFO"
+  logs: "./logs"
